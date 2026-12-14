@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Yiming Zhang, a computer science undergraduate at the SWJTU–Leeds Joint School. Research interests include data selection, online learning, and optimization.">
+<title>Yiming Zhang — Computer Science</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%232744a5'/%3E%3Cpath d='M5 10l7 10 7-10m-7 10v10M22 10h12L21 30h13' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --paper:#fcfcfa; --ink:#121c32; --body:#384359; --quiet:#5a667d;
+  --blue:#274eae; --mesh:#2a50ba; --point:#d95524; --hair:#d9dee7;
+  --plot:#f0f4fb; --grid:#dfe6f2; --pale:#92a9de; --shade:#d6e1fb;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --mono: 'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper:#101621; --ink:#f2f4fb; --body:#c5cee0; --quiet:#a0aec8;
+  --blue:#98b6ff; --mesh:#80a5ff; --point:#ff986a; --hair:#303c51;
+  --plot:#182235; --grid:#253249; --pale:#5679be; --shade:#223d6f;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:96px;scroll-behavior:smooth}
+body {margin:0;background:var(--paper);font:16px/1.6 var(--sans);color:var(--body);-webkit-font-smoothing:antialiased}
+main,.bar,footer {width:min(1090px,87.5%);margin-inline:auto}
+a {color:inherit;text-decoration:none}
+a:hover,summary:hover,button:hover {color:var(--blue)}
+:focus-visible {outline:2px solid var(--blue);outline-offset:5px;border-radius:2px}
+::selection {color:var(--paper);background:var(--blue)}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {color:var(--ink);font-weight:400}
+svg {display:block}
+.icon {width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.skip {position:fixed;left:1rem;top:-10rem;background:var(--paper);z-index:3;padding:.5rem}
+.skip:focus {top:1rem}
+header {position:sticky;top:0;background:var(--paper);z-index:2}
+.bar {height:84px;display:flex;align-items:center;border-bottom:1px solid var(--hair)}
+.mark {display:flex;align-items:center;color:var(--ink);width:52px;height:44px}
+.mark svg {width:51px;height:auto}
+nav {margin-left:auto;display:flex;align-items:center;gap:34px;font-size:14px;font-weight:500;color:var(--body)}
+nav a {padding:.7em 0;position:relative}
+nav a[aria-current] {color:var(--blue)}
+nav a[aria-current]::after {content:'';position:absolute;inset:auto 0 4px;height:1.5px;background:currentColor}
+button {color:inherit;border:0;background:none;font:inherit;cursor:pointer}
+#theme {display:grid;place-items:center;width:43px;height:43px;margin-right:-11px}
+#theme .icon {width:20px;height:20px}
+#theme .sun, [data-theme=dark] #theme .moon {display:none}
+[data-theme=dark] #theme .sun {display:block}
+.hero {display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:3.6%;padding:81px 0 83px}
+.overline {color:var(--blue);font:500 12px/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.overline::before {content:'';width:27px;height:1.5px;background:currentColor}
+h1 {font:400 clamp(54px,6.32vw,83px)/1.12 var(--serif);letter-spacing:-.061em;margin:13px 0 21px}
+h1 span {color:var(--blue)}
+.intro {font-size:clamp(16px,1.36vw,18px);line-height:1.67;letter-spacing:-.008em;max-width:511px}
+.intro p+p {margin-top:12px}
+.intro a {color:var(--blue);text-underline-offset:4px}
+.intro a:hover, .contact a:hover,footer a:hover {text-decoration:underline;text-underline-offset:4px}
+.contact {margin-top:26px;display:flex;gap:25px;flex-wrap:wrap;align-items:center;font-size:14.5px;color:var(--ink);font-weight:500}
+.contact a,footer a {display:inline-flex;align-items:center;gap:8px;min-height:36px}
+.contact a:hover {color:var(--blue)}
+.contact .out {width:13px;height:13px;margin-left:-4px}
+.landscape {position:relative;margin:-12px -3% -12px -2%;min-width:0}
+#surface {display:block;width:100%;height:auto;aspect-ratio:540/392}
+section {padding:42px 0 62px;border-top:1px solid var(--hair)}
+h2 {font:400 39px/1.2 var(--serif);letter-spacing:-.043em;margin-bottom:30px}
+.projects {display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.plot {border-radius:7px;display:block;width:100%;aspect-ratio:342/153;color:var(--blue);background:var(--plot)}
+h3 {font-size:20px;font-weight:550;line-height:1.35;letter-spacing:-.028em;margin:20px 0 8px}
+article p,.education p {line-height:1.65;font-size:15px}
+details {margin-top:12px}
+summary {display:inline-flex;align-items:center;min-height:32px;gap:8px;font-weight:500;cursor:pointer;list-style:none;font-size:14px;color:var(--blue)}
+summary::-webkit-details-marker {display:none}
+summary::after {content:'+';font:18px/1 var(--mono)}
+details[open] summary::after {content:'−'}
+summary:hover {text-decoration:underline;text-underline-offset:4px}
+details p {padding:8px 0}
+.education {display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.education h3 {margin:0 0 5px}
+.education time {font:13px/1.6 var(--mono);color:var(--quiet);flex:none}
+footer {border-top:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;color:var(--quiet);padding:23px 0 32px;font-size:13px}
+footer .icon {width:15px;height:15px}
+@media(max-width:980px) {
+  main,.bar,footer {width:90%}
+  .hero {grid-template-columns:1.17fr 1fr;padding-block:62px;gap:2%}
+  .projects {gap:20px}
+  .contact {gap:16px;font-size:14px}
+  h3 {font-size:18px}
+  .overline {font-size:11px;letter-spacing:.09em}
+}
+@media(max-width:760px) {
+  main,.bar,footer {width:88%}
+  .bar {height:68px}
+  nav {gap:20px;font-size:13.5px}
+  .mark svg {width:42px}
+  #theme {margin-left:-6px}
+  .hero {display:flex;align-items:stretch;flex-direction:column;padding:52px 0 30px}
+  h1 {font-size:clamp(46px,11vw,67px);margin:11px 0 18px}
+  .intro {max-width:560px;font-size:17px}
+  .landscape {width:min(95%,408px);margin:20px auto 0}
+  h2 {font-size:34px;margin-bottom:24px}
+  h3 {font-size:20px;margin-top:16px}
+  section {padding:33px 0 40px}
+  .projects {grid-template-columns:1fr;gap:32px}
+  .projects article {max-width:490px;margin-inline:auto}
+  .contact {margin-top:19px;gap:6px 23px}
+  .education {flex-direction:column;gap:8px}
+}
+@media(max-width:470px) {
+  .bar {height:64px}
+  .intro {font-size:16px}
+  h1 {font-size:clamp(41px,12.7vw,57px)}
+  .mark {width:39px}
+  .mark svg {width:36px}
+  nav {gap:clamp(10px,3.7vw,18px);font-size:13px}
+  nav a {padding-inline:1px}
+  .overline {font-size:10px}
+  .overline::before {width:20px}
+  .hero {padding-top:43px}
+  .contact {font-size:13px;gap:3px 17px}
+  .contact a {gap:6px}
+  .contact .icon:not(.out) {width:17px;height:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print {
+  header,.landscape,footer,summary {display:none}
+  .hero,.projects {display:block;padding:0}
+  body {background:#fff;color:#111}
+  h1,h2,h3 {color:#111}
+  .plot {display:none}
+  section {padding:15px 0}
+  h2 {margin:10px 0}
+  .contact {margin-bottom:18px}
+}
+</style>
+<script>
+try {
+  if(localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme='dark';
+} catch {}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#about">Skip to profile</a>
+<header>
+  <div class="bar">
+    <a class="mark" href="#top" aria-label="Yiming Zhang, home">
+      <svg viewBox="0 0 52 36" aria-hidden="true" fill="none">
+        <path d="M2 5H14L13 6.8H9L14.7 18 24.5 6.8H20.7L21.2 5H30L29.5 6.8H27L15.8 20.2 13.8 29H18L17.5 31H4.6L5.1 29H9L11 20.5 4.1 6.8H1.6Z" fill="currentColor"/>
+        <path d="M31 5H49L48.7 6.6 26.7 29H38.5L43 22.7H44.8L42.1 31H20L20.4 29.5 42.6 7H33L28.4 13H26.8Z" fill="currentColor"/>
+        <circle cx="49" cy="28.8" r="2.6" fill="var(--blue)"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero" id="about">
+    <div>
+      <div class="overline">Computer Science Undergraduate</div>
+      <h1>Yiming Zhang<span>.</span></h1>
+      <div class="intro">
+        <p>I study at the joint school of <a href="https://www.swjtu.edu.cn/">Southwest Jiaotong University</a> and the <a href="https://www.leeds.ac.uk/directory-record/22908/southwest-jiaotong-university-china">University of Leeds</a> in Chengdu, China.</p>
+        <p>I’m interested in how the choice of training examples shapes what a model learns. I also work on online learning and optimization.</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:cdpj4084@leeds.ac.uk">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="4.3" width="19.6" height="15.4" rx="2.4"/><path d="m3 6 9 7 9-7"/></svg>
+          cdpj4084@leeds.ac.uk
+        </a>
+        <a href="https://github.com/yimingzhang-ld">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3c0-1 .2-1.9.8-2.4-3.5-.5-6.2-1.8-6.2-6.2 0-1.2.5-2.4 1.5-3.5-.3-1-.3-2.1.1-3.5 1.6 0 3 .8 4.1 1.5a13 13 0 0 1 5.4 0c1.1-.7 2.5-1.5 4.1-1.5.4 1.4.4 2.5.1 3.5 1 1.1 1.5 2.3 1.5 3.5 0 4.4-2.7 5.7-6.2 6.2.6.5.8 1.4.8 2.4v3M9 19c-5 1.7-4.5-2.6-7-2.6"/></svg>
+          GitHub
+          <svg class="icon out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+    <figure class="landscape" aria-label="An illustrative optimization path descending a wireframe loss surface.">
+      <canvas id="surface" width="1080" height="784" aria-hidden="true"></canvas>
+    </figure>
+  </div>
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Selected projects</h2>
+    <div class="projects">
+      <article>
+        <svg class="plot" viewBox="0 0 342 153" aria-hidden="true" id="points"></svg>
+        <h3>Training data selection</h3>
+        <p>When can a model tell which examples to keep? I study how the timing of that decision affects accuracy and training cost.</p>
+        <details><summary>Project details</summary>
+          <p>I compare subsets chosen at different points in training. I then train a fresh model on each subset to see how well the selection transfers.</p>
+        </details>
+      </article>
+      <article>
+        <svg class="plot" viewBox="0 0 342 153" aria-hidden="true" id="bandits"></svg>
+        <h3>Multi-armed bandits</h3>
+        <p>I built a benchmark for testing how learning algorithms balance trying new actions with choosing the best one so far.</p>
+        <details><summary>Project details</summary>
+          <p>I compare ε-greedy, upper confidence bounds, and Thompson sampling on simulated Bernoulli rewards. I also test how policies adapt when the best action changes.</p>
+        </details>
+      </article>
+      <article>
+        <svg class="plot" viewBox="0 0 342 153" aria-hidden="true" id="contours"></svg>
+        <h3>Optimization from scratch</h3>
+        <p>I implemented SGD, momentum, and Adam in PyTorch to see how quickly each optimizer trains the same network.</p>
+        <details><summary>Project details</summary>
+          <p>Using handwritten digits from MNIST, I tracked each optimizer’s training loss and checked how quickly the model learned to classify the digits.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="education" aria-labelledby="education-title">
+    <h2 id="education-title">Education</h2>
+    <div class="education">
+      <div>
+        <h3>BSc in Computer Science</h3>
+        <p>Southwest Jiaotong University – University of Leeds Joint School</p>
+      </div>
+      <time datetime="2028">Expected 2028</time>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© Yiming Zhang</span>
+  <a href="#top">Back to top <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg></a>
+</footer>
+<noscript><style>.landscape,.plot,#theme{display:none}.hero{grid-template-columns:1fr}.intro{max-width:650px}</style></noscript>
+<script>
+'use strict';
+// All figures are conceptual illustrations, drawn locally without external assets.
+const $ = id => document.getElementById(id);
+const navLinks = [...document.querySelectorAll('nav a')];
+function updateNavigation() {
+  const bottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+  let current = navLinks[0];
+  const projectsTop = $('projects').getBoundingClientRect().top;
+  if (bottom) {
+    // On tall screens both targets can share the last scroll position.
+    current = location.hash === '#projects' && projectsTop >= 90 ? navLinks[1] : navLinks[2];
+  } else {
+    for (const link of navLinks) {
+      if ($(link.hash.slice(1)).getBoundingClientRect().top <= 140) current = link;
+    }
+  }
+  for (const link of navLinks) {
+    if (link === current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',updateNavigation,{passive:true});
+window.addEventListener('resize',updateNavigation);
+window.addEventListener('hashchange',updateNavigation);
+updateNavigation();
+
+function drawSurface() {
+  const style = getComputedStyle(document.documentElement);
+  const color = key => style.getPropertyValue('--'+key).trim();
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('theme').setAttribute('aria-pressed',String(dark));
+  const canvas = $('surface'), ctx = canvas.getContext('2d');
+  const scale = 3;
+  canvas.width = 540 * scale;
+  canvas.height = 392 * scale;
+  ctx.scale(scale,scale);
+  const bump = (u,v,a,b,w,h) => Math.exp(-(((u-a)/w)**2 + ((v-b)/h)**2));
+  function project(u,v) {
+    const z = 130*bump(u,v,-.53,-.35,.39,.48)
+            + 113*bump(u,v,.54,-.5,.4,.43)
+            + 71*bump(u,v,-.29,.7,.44,.33)
+            - 58*bump(u,v,.36,.34,.44,.47)
+            + 12*Math.sin(3.5*u+v)*Math.cos(2.3*v-u);
+    return [270 + 142*u - 114*v, 213 + 54*u + 76*v - z,z];
+  }
+  const mesh = color('mesh'), paper = color('paper'), point = color('point');
+  ctx.lineJoin='round';
+  ctx.lineCap='round';
+  const n=48;
+  const grid = Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>project(2*i/n-1,2*j/n-1)));
+  for (let i=0;i<n;i++) {
+    for (let j=0;j<n;j++) {
+      const [a,b,c,d]=[grid[i][j],grid[i+1][j],grid[i+1][j+1],grid[i][j+1]];
+      ctx.beginPath();
+      ctx.moveTo(a[0],a[1]);
+      for(const p of [b,c,d]) ctx.lineTo(p[0],p[1]);
+      ctx.closePath();
+      ctx.fillStyle=paper;
+      ctx.fill();
+      ctx.fillStyle=mesh;
+      ctx.globalAlpha=Math.min(.26, .026 + Math.max(0,a[2]-c[2])*.011 + Math.max(0,-a[2])*.0019);
+      ctx.fill();
+      ctx.globalAlpha=1;
+      ctx.strokeStyle=mesh;
+      ctx.lineWidth=.72;
+      ctx.globalAlpha=dark ? .78 : .84;
+      ctx.beginPath();
+      ctx.moveTo(b[0],b[1]);
+      ctx.lineTo(a[0],a[1]);
+      ctx.lineTo(d[0],d[1]);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=.9;
+  ctx.beginPath();
+  ctx.moveTo(...grid[0][n].slice(0,2));
+  for(let i=1;i<=n;i++) ctx.lineTo(...grid[i][n].slice(0,2));
+  for(let j=n-1;j>=0;j--) ctx.lineTo(...grid[n][j].slice(0,2));
+  ctx.stroke();
+  ctx.globalAlpha=1;
+  const path = [[-.53,-.36],[-.41,-.34],[-.29,-.32],[-.158,-.33],[-.023,-.204],[.067,-.03],[.156,.16],[.267,.26],[.354,.338],[.406,.389]];
+  const steps=path.map(([u,v])=>project(u,v));
+  ctx.beginPath();
+  ctx.moveTo(steps[0][0],steps[0][1]);
+  for (let i=1;i<steps.length;i++){
+    const prev=steps[i-1], next=steps[i], middle=(prev[1]+next[1])/2;
+    ctx.bezierCurveTo(prev[0],middle,next[0],middle,next[0],next[1]);
+  }
+  ctx.lineWidth=4.4;ctx.strokeStyle=paper;ctx.stroke();
+  ctx.lineWidth=2.35;ctx.strokeStyle=point;ctx.stroke();
+  steps.forEach(([x,y],i)=>{
+    ctx.beginPath();ctx.arc(x,y,(i===0||i===steps.length-1)?5.8:4,0,2*Math.PI);
+    ctx.fillStyle=point;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=paper;ctx.stroke();
+  });
+}
+$('theme').addEventListener('click',()=>{
+  const root=document.documentElement;
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  try { localStorage.setItem('theme',root.dataset.theme); } catch {}
+  drawSurface();
+});
+drawSurface();
+
+function shape(svg,tag,attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [name,value] of Object.entries(attrs)) el.setAttribute(name,value);
+  svg.appendChild(el);
+  return el;
+}
+const ink='var(--mesh)',light='var(--pale)',accent='var(--point)';
+const dot=(s,cx,cy,r,fill)=>shape(s,'circle',{cx,cy,r,fill});
+const line=(s,d,stroke,width=1,attrs={})=>shape(s,'path',{d,stroke,fill:'none','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',...attrs});
+function grid(s) {
+  let d='';
+  for (let x=11;x<342;x+=20) d+='M'+x+' 0v153';
+  for (let y=16;y<153;y+=20) d+='M0 '+y+'h342';
+  line(s,d,'var(--grid)',.7);
+}
+const points=$('points'), bandits=$('bandits'), contours=$('contours');
+[points,bandits,contours].forEach(grid);
+let seed=383;
+function unit() { seed=(1664525*seed+1013904223)>>>0;return seed/4294967296; }
+for(const [cx,cy,rx,ry,tilt] of [[98,86,62,35,-.48],[187,50,58,30,.16],[232,102,66,29,-.25]]){
+  for(let i=0;i<59;i++){
+    const a=2*Math.PI*unit(),r=.99*Math.sqrt(unit());
+    const x=r*rx*Math.cos(a),y=r*ry*Math.sin(a);
+    const px=cx+x*Math.cos(tilt)-y*Math.sin(tilt),py=cy+x*Math.sin(tilt)+y*Math.cos(tilt);
+    dot(points,px,py,1.6+unit()*.75, i%3===0?light:ink);
+  }
+}
+for (const [x,y] of [[62,100],[107,72],[129,93],[175,31],[217,59],[181,106],[251,89],[260,115]]) {
+  dot(points,x,y,5.8,'var(--plot)');dot(points,x,y,4,accent);
+}
+// Three probability densities on a common horizontal scale.
+line(bandits,'M28 124H314',light,1.15);
+for(const [a,b,scale,col] of [[4,10,65,light],[10,9,83,ink],[17,6,101,ink]]){
+  const mode=(a-1)/(a+b-2);
+  let d='';
+  for(let i=0;i<=240;i++){
+    const x=i/240,y=scale*(x/mode)**(a-1)*((1-x)/(1-mode))**(b-1);
+    d+=(i?'L':'M')+(33+276*x)+' '+(124-y);
+  }
+  line(bandits,d,col,1.85,{fill:col,'fill-opacity':.095});
+  const x=33+276*mode;
+  line(bandits,'M'+x+' '+(124-scale)+'V124',col,.95,{'stroke-dasharray':'3 4'});
+  dot(bandits,x,124-scale,3.6,a===17?accent:col);
+}
+for(let i=0;i<6;i++){
+  const x=186-3*i,y=76+i*.2;
+  shape(contours,'ellipse',{cx:x,cy:y,rx:16+19*i,ry:7+9*i,transform:'rotate(-21 '+x+' '+y+')',fill:'none',stroke:ink,'stroke-width':1.25,'stroke-opacity':1-i*.105});
+}
+const trace=[[56,42],[95,110],[107,65],[141,99],[145,72],[166,85],[172,74],[185,76]];
+line(contours,'M'+trace.map(p=>p.join(' ')).join('L'),accent,1.75);
+for(const [x,y] of trace)dot(contours,x,y,3.2,accent);
+</script>
+</body>
+</html>
